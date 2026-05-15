@@ -39,8 +39,8 @@ export default function LoginPage() {
 
       if (data.success) {
         toast.success("Welcome back!")
-        router.push("/admin")
-        router.refresh()
+        // Use window.location for full page reload to ensure cookie is picked up
+        window.location.href = "/admin"
       } else {
         toast.error(data.error || "Invalid email or password")
       }
