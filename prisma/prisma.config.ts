@@ -6,8 +6,12 @@ export default defineConfig({
   schema: path.join(__dirname, 'schema.prisma'),
   datasource: {
     name: 'db',
-    async url() {
-      return process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL_NON_POOLING || ''
+    get url() {
+      const url = process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL_NON_POOLING || ''
+      if (!url) {
+        throw new Error('Database URL not configured. Set POSTGRES_PRISMA_URL or POSTGRES_URL_NON_POOLING environment variable.')
+      }
+      return url
     }
   },
   migrate: {
