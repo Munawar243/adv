@@ -6,7 +6,7 @@ export default defineConfig({
   schema: path.join(__dirname, 'schema.prisma'),
   migrate: {
     async url() {
-      return process.env.DATABASE_URL ?? ''
+      return process.env.POSTGRES_URL_NON_POOLING ?? process.env.POSTGRES_PRISMA_URL ?? ''
     }
   }
 })
