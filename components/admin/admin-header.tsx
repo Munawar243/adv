@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
-import { Bell, Search, Moon, Sun, Check } from "lucide-react"
+import { Bell, Search, Moon, Sun, Check, Palette, Leaf } from "lucide-react"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -91,17 +91,48 @@ export function AdminHeader({ title = "Dashboard" }: AdminHeaderProps) {
         />
       </div>
 
-      {/* Theme Toggle */}
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        className="text-muted-foreground"
-      >
-        <Sun className="size-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-        <Moon className="absolute size-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
+      {/* Theme Switcher */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="text-muted-foreground">
+            <Sun className="size-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute size-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuLabel>Theme</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => {
+            setTheme("light")
+            document.documentElement.classList.remove("emerald")
+          }}>
+            <Sun className="mr-2 size-4" />
+            Light
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => {
+            setTheme("dark")
+            document.documentElement.classList.remove("emerald")
+          }}>
+            <Moon className="mr-2 size-4" />
+            Dark
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => {
+            document.documentElement.classList.add("emerald")
+            setTheme("light")
+          }}>
+            <Leaf className="mr-2 size-4" />
+            Emerald Light
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => {
+            document.documentElement.classList.add("emerald")
+            setTheme("dark")
+          }}>
+            <Palette className="mr-2 size-4" />
+            Emerald Dark
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       {/* Notifications */}
       <DropdownMenu>
