@@ -27,7 +27,7 @@ const values = [
   },
 ]
 
-const team = [
+const leadership = [
   {
     name: "Munawar Hussain",
     role: "CEO",
@@ -45,6 +45,45 @@ const team = [
     role: "Co Founder",
     avatar: "/team/muhammad-zulfqar.jpg",
     bio: "Co-founded Adwexy with a passion for digital innovation and client success.",
+  },
+]
+
+const experts = [
+  {
+    name: "Danial Malik",
+    role: "Web & App Developer",
+    avatar: "/team/danial-malik.jpg",
+    bio: "Full-stack developer specializing in modern web and mobile app solutions.",
+  },
+  {
+    name: "Muhammad Jaleel Javed",
+    role: "Cybersecurity Expert",
+    avatar: "/team/jaleel-javed.jpg",
+    bio: "Certified security professional ensuring enterprise-grade protection for clients.",
+  },
+  {
+    name: "Fatima Khan",
+    role: "AI Solutions Lead",
+    avatar: "/team/fatima-khan.jpg",
+    bio: "Machine learning specialist building intelligent automation and predictive systems.",
+  },
+  {
+    name: "Bilal Ahmed",
+    role: "Digital Marketing Strategist",
+    avatar: "/team/bilal-ahmed.jpg",
+    bio: "Data-driven marketer delivering high-ROI campaigns and growth strategies.",
+  },
+  {
+    name: "Ayesha Siddiqui",
+    role: "SEO & Analytics Specialist",
+    avatar: "/team/ayesha-siddiqui.jpg",
+    bio: "Search optimization expert helping businesses dominate organic rankings.",
+  },
+  {
+    name: "Hira Raza",
+    role: "Cloud Services Architect",
+    avatar: "/team/hira-raza.jpg",
+    bio: "Cloud infrastructure expert designing scalable and cost-effective solutions.",
   },
 ]
 
@@ -227,35 +266,69 @@ export default function AboutPage() {
               Meet the <span className="gradient-text">Experts</span>
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Our leadership team brings decades of combined experience from the
-              world&apos;s leading technology companies.
+              Our team brings deep expertise across every service we offer,
+              delivering results that drive real business growth.
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {team.map((member, index) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="p-6 rounded-2xl bg-card border border-border text-center hover:shadow-lg transition-shadow group"
-              >
-                <Avatar className="size-20 mx-auto mb-4 ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all">
-                  <AvatarImage src={member.avatar} alt={member.name} />
-                  <AvatarFallback className="bg-primary/10 text-primary text-lg">
-                    {member.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </AvatarFallback>
-                </Avatar>
-                <h3 className="font-semibold">{member.name}</h3>
-                <p className="text-sm text-primary">{member.role}</p>
-                <p className="text-sm text-muted-foreground mt-2">{member.bio}</p>
-              </motion.div>
-            ))}
+          {/* Leadership */}
+          <div className="mb-12">
+            <h3 className="text-center text-lg font-semibold text-muted-foreground uppercase tracking-widest mb-8">Leadership</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {leadership.map((member, index) => (
+                <motion.div
+                  key={member.name}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 rounded-2xl bg-card border border-border text-center hover:shadow-lg transition-shadow group"
+                >
+                  <Avatar className="size-24 mx-auto mb-4 ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all">
+                    <AvatarImage src={member.avatar} alt={member.name} className="object-cover" />
+                    <AvatarFallback className="bg-primary/10 text-primary text-lg">
+                      {member.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
+                    </AvatarFallback>
+                  </Avatar>
+                  <h3 className="font-semibold text-lg">{member.name}</h3>
+                  <p className="text-sm font-medium text-primary">{member.role}</p>
+                  <p className="text-sm text-muted-foreground mt-2">{member.bio}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Service Experts */}
+          <div>
+            <h3 className="text-center text-lg font-semibold text-muted-foreground uppercase tracking-widest mb-8">Service Experts</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {experts.map((member, index) => (
+                <motion.div
+                  key={member.name}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 rounded-2xl bg-card border border-border text-center hover:shadow-lg transition-shadow group"
+                >
+                  <Avatar className="size-20 mx-auto mb-4 ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all">
+                    <AvatarImage src={member.avatar} alt={member.name} className="object-cover" />
+                    <AvatarFallback className="bg-primary/10 text-primary text-lg">
+                      {member.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
+                    </AvatarFallback>
+                  </Avatar>
+                  <h3 className="font-semibold">{member.name}</h3>
+                  <p className="text-sm font-medium text-primary">{member.role}</p>
+                  <p className="text-sm text-muted-foreground mt-2">{member.bio}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
