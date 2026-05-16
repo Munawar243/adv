@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { hashPassword, setSession } from "@/lib/auth"
+import { hashPassword, generateToken } from "@/lib/auth"
 import { createUserSchema } from "@/lib/validations"
 import type { ApiResponse } from "@/lib/types"
 
@@ -52,8 +52,8 @@ export async function POST(request: Request) {
       },
     })
 
-    // Create session
-    await setSession({
+    // Generate token and create session via cookie on response
+    const token = generateToken({
       userId: user.id,
       email: user.email,
       role: user.role,
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
       },
     })
 
-    return NextResponse.json<ApiResponse>(
+    const response = NextResponse.json<ApiResponse>(
       {
         success: true,
         message: "Account created successfully",
@@ -92,6 +92,16 @@ export async function POST(request: Request) {
       },
       { status: 201 }
     )
+
+    response.cookies.set("auth_token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7,
+      path: "/",
+    })
+
+    return response
   } catch (error) {
     console.error("Signup error:", error)
     return NextResponse.json<ApiResponse>(

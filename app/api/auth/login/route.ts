@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { verifyPassword, setSession } from "@/lib/auth"
+import { verifyPassword, generateToken } from "@/lib/auth"
 import { loginSchema } from "@/lib/validations"
 import type { ApiResponse } from "@/lib/types"
 
@@ -52,8 +52,8 @@ export async function POST(request: Request) {
       )
     }
 
-    // Create session
-    await setSession({
+    // Generate JWT token
+    const token = generateToken({
       userId: user.id,
       email: user.email,
       role: user.role,
@@ -68,7 +68,8 @@ export async function POST(request: Request) {
       },
     })
 
-    return NextResponse.json<ApiResponse>({
+    // Build response and set cookie directly on NextResponse so browser receives Set-Cookie
+    const response = NextResponse.json<ApiResponse>({
       success: true,
       message: "Login successful",
       data: {
@@ -80,6 +81,16 @@ export async function POST(request: Request) {
         },
       },
     })
+
+    response.cookies.set("auth_token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7, // 7 days
+      path: "/",
+    })
+
+    return response
   } catch (error) {
     console.error("Login error:", error)
     return NextResponse.json<ApiResponse>(
