@@ -7,7 +7,7 @@ import type { ApiResponse, Lead } from "@/lib/types"
 // GET /api/leads - Get all leads
 export async function GET(request: NextRequest) {
   try {
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(

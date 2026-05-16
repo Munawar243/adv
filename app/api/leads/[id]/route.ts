@@ -11,7 +11,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(
@@ -71,7 +71,7 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(
@@ -150,7 +150,7 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(

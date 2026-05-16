@@ -6,7 +6,7 @@ import type { ApiResponse, Notification } from "@/lib/types"
 // GET /api/notifications - Get notifications for current user
 export async function GET(request: NextRequest) {
   try {
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(
@@ -52,7 +52,7 @@ export async function GET(request: NextRequest) {
 // PATCH /api/notifications - Mark all notifications as read
 export async function PATCH(request: NextRequest) {
   try {
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(

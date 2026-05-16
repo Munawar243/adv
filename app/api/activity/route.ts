@@ -6,7 +6,7 @@ import type { ApiResponse, ActivityLog } from "@/lib/types"
 // GET /api/activity - Get activity logs
 export async function GET(request: NextRequest) {
   try {
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(

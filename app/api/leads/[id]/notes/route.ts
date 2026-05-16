@@ -11,7 +11,7 @@ export async function POST(
 ) {
   try {
     const { id: leadId } = await params
-    const token = request.cookies.get("token")?.value
+    const token = request.cookies.get("auth_token")?.value
 
     if (!token) {
       return NextResponse.json<ApiResponse<null>>(
