@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { ArrowRight, Play, Shield, Sparkles, TrendingUp } from "lucide-react"
+import { ArrowRight, Shield, Sparkles, TrendingUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const stats = [
@@ -94,14 +94,6 @@ export function HeroSection() {
                   <ArrowRight className="ml-2 size-5" />
                 </Button>
               </Link>
-              <Button
-                size="lg"
-                variant="outline"
-                className="group w-full sm:w-auto"
-              >
-                <Play className="mr-2 size-5 group-hover:text-primary transition-colors" />
-                Watch Demo
-              </Button>
             </motion.div>
 
             {/* Stats */}
