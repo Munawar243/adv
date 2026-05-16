@@ -156,16 +156,28 @@ export default function SuccessStoriesPage() {
                   <CardContent className="p-0">
                     <div className={`grid lg:grid-cols-2 gap-0 ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
                       {/* Image Side */}
-                      <div className={`relative h-64 lg:h-auto lg:min-h-[500px] bg-gradient-to-br from-primary/20 to-accent/20 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="text-center p-8">
-                            <div className="size-24 mx-auto mb-6 rounded-2xl bg-background/80 backdrop-blur flex items-center justify-center">
-                              <span className="text-3xl font-bold gradient-text">
+                      <div className={`relative h-64 lg:h-auto lg:min-h-[500px] overflow-hidden ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                        <Image
+                          src={study.image}
+                          alt={`${study.company} building`}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                        {/* Dark gradient overlay so company info stays readable */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                        {/* Company label pinned to bottom */}
+                        <div className="absolute bottom-0 left-0 right-0 p-6">
+                          <div className="flex items-center gap-3">
+                            <div className="size-12 shrink-0 rounded-xl bg-background/90 backdrop-blur flex items-center justify-center">
+                              <span className="text-lg font-bold gradient-text">
                                 {study.company.charAt(0)}
                               </span>
                             </div>
-                            <h3 className="text-2xl font-bold mb-2">{study.company}</h3>
-                            <p className="text-muted-foreground">{study.industry}</p>
+                            <div>
+                              <h3 className="text-lg font-bold text-white">{study.company}</h3>
+                              <p className="text-sm text-white/70">{study.industry}</p>
+                            </div>
                           </div>
                         </div>
                       </div>
