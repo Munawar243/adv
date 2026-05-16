@@ -315,7 +315,7 @@ export default function AboutPage() {
                   className="p-6 rounded-2xl bg-card border border-border text-center hover:shadow-lg transition-shadow group"
                 >
                   <Avatar className="size-20 mx-auto mb-4 ring-2 ring-primary/20 group-hover:ring-primary/50 transition-all">
-                    <AvatarImage src={member.avatar} alt={member.name} className="object-cover" />
+                    <AvatarImage src={member.avatar} alt={member.name} className="object-cover object-top" />
                     <AvatarFallback className="bg-primary/10 text-primary text-lg">
                       {member.name
                         .split(" ")
