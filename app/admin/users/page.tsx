@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   User,
   Mail,
+  Phone,
   Calendar,
   Trash2,
   Edit,
@@ -385,10 +386,10 @@ export default function UsersPage() {
                               <Mail className="size-3 text-muted-foreground" />
                               {user.email}
                             </span>
-                            {(user as UserType & { phone?: string | null }).phone && (
+                            {user.phone && (
                               <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                                <span className="size-3 text-center text-xs">&#9742;</span>
-                                {(user as UserType & { phone?: string | null }).phone}
+                                <Phone className="size-3" />
+                                {user.phone}
                               </span>
                             )}
                           </div>
@@ -464,7 +465,7 @@ export default function UsersPage() {
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="edit-phone">Phone</Label>
-                <Input id="edit-phone" name="phone" type="tel" defaultValue={(selectedUser as UserType & { phone?: string | null }).phone || ""} />
+                <Input id="edit-phone" name="phone" type="tel" defaultValue={selectedUser.phone || ""} />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="edit-role">Role</Label>
