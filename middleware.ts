@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { canAccessPage } from "@/lib/role-config"
+import type { UserRole } from "@/lib/types"
 
 const PUBLIC_PATHS = [
   "/",
@@ -16,6 +18,24 @@ const PUBLIC_PATHS = [
 ]
 
 const AUTH_PATHS = ["/auth/login", "/auth/signup", "/auth/forgot-password"]
+
+/**
+ * Lightweight JWT payload extraction for middleware (Edge runtime).
+ * We cannot use jsonwebtoken here because it relies on Node.js crypto.
+ * We only decode the payload (no verification) — full verification
+ * happens server-side in getSession() and API routes.
+ */
+function decodeJwtPayload(token: string): { userId: string; email: string; role: UserRole } | null {
+  try {
+    const parts = token.split(".")
+    if (parts.length !== 3) return null
+    const payload = JSON.parse(atob(parts[1]))
+    if (!payload.userId || !payload.role) return null
+    return payload
+  } catch {
+    return null
+  }
+}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
@@ -55,6 +75,22 @@ export function middleware(request: NextRequest) {
       loginUrl.searchParams.set("redirect", pathname)
       return NextResponse.redirect(loginUrl)
     }
+
+    // Decode JWT to get role and enforce page-level access
+    const payload = decodeJwtPayload(token)
+    if (!payload) {
+      // Invalid token — clear cookie and redirect to login
+      const loginUrl = new URL("/auth/login", request.url)
+      const response = NextResponse.redirect(loginUrl)
+      response.cookies.delete("auth_token")
+      return response
+    }
+
+    if (!canAccessPage(payload.role, pathname)) {
+      // User doesn't have permission for this page — redirect to dashboard
+      return NextResponse.redirect(new URL("/admin", request.url))
+    }
+
     return NextResponse.next()
   }
 

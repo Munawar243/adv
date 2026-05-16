@@ -1,9 +1,15 @@
+import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
+import { getSession } from "@/lib/auth"
 import { LeadsKanbanBoard } from "@/components/admin/leads-kanban-board"
 import { LeadsHeader } from "@/components/admin/leads-header"
 
-async function getLeads() {
+async function getLeads(role: string, userId: string) {
+  // SALES reps only see leads assigned to them
+  const where = role === "SALES" ? { assignedToId: userId } : {}
+
   return prisma.lead.findMany({
+    where,
     orderBy: { updatedAt: "desc" },
     include: {
       assignedTo: {
@@ -45,11 +51,17 @@ async function getUsers() {
 }
 
 export default async function LeadsPage() {
-  const [leads, users] = await Promise.all([getLeads(), getUsers()])
+  const session = await getSession()
+  if (!session) redirect("/auth/login")
+
+  const [leads, users] = await Promise.all([
+    getLeads(session.role, session.userId),
+    getUsers(),
+  ])
 
   return (
     <div className="space-y-6">
-      <LeadsHeader users={users} />
+      <LeadsHeader users={users} role={session.role} />
       <LeadsKanbanBoard initialLeads={leads} users={users} />
     </div>
   )

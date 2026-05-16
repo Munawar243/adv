@@ -4,9 +4,11 @@ import { motion } from "framer-motion"
 import { Users, Target, Trophy, ClipboardList, TrendingUp, TrendingDown } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { DashboardStats } from "@/lib/types"
+import type { UserRole } from "@/lib/types"
 
 interface DashboardStatsProps {
   stats: DashboardStats
+  role?: UserRole
 }
 
 const statCards = [
@@ -18,6 +20,7 @@ const statCards = [
     bgColor: "bg-blue-500/10",
     trend: "+12%",
     trendUp: true,
+    visibleTo: ["ADMIN", "MANAGER", "SALES"] as UserRole[],
   },
   {
     key: "qualifiedLeads",
@@ -27,6 +30,7 @@ const statCards = [
     bgColor: "bg-purple-500/10",
     trend: "+8%",
     trendUp: true,
+    visibleTo: ["ADMIN", "MANAGER", "SALES"] as UserRole[],
   },
   {
     key: "wonLeads",
@@ -36,6 +40,7 @@ const statCards = [
     bgColor: "bg-green-500/10",
     trend: "+15%",
     trendUp: true,
+    visibleTo: ["ADMIN", "MANAGER", "SALES"] as UserRole[],
   },
   {
     key: "pendingAudits",
@@ -45,13 +50,16 @@ const statCards = [
     bgColor: "bg-orange-500/10",
     trend: "-5%",
     trendUp: false,
+    visibleTo: ["ADMIN", "MANAGER"] as UserRole[],
   },
 ]
 
-export function DashboardStats({ stats }: DashboardStatsProps) {
+export function DashboardStats({ stats, role = "ADMIN" }: DashboardStatsProps) {
+  const visibleCards = statCards.filter((card) => card.visibleTo.includes(role))
+
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      {statCards.map((card, index) => (
+    <div className={`grid gap-4 md:grid-cols-2 lg:grid-cols-${Math.min(visibleCards.length, 4)}`}>
+      {visibleCards.map((card, index) => (
         <motion.div
           key={card.key}
           initial={{ opacity: 0, y: 20 }}

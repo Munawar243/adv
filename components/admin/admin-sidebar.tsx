@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -35,42 +35,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import type { User } from "@/lib/types"
+import { getNavItemsForRole, ROLE_LABELS } from "@/lib/role-config"
 
-const mainNavItems = [
-  {
-    title: "Dashboard",
-    href: "/admin",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Leads",
-    href: "/admin/leads",
-    icon: Users,
-  },
-  {
-    title: "Audits",
-    href: "/admin/audits",
-    icon: ClipboardList,
-  },
-  {
-    title: "Users",
-    href: "/admin/users",
-    icon: FileText,
-  },
-  {
-    title: "Analytics",
-    href: "/admin/analytics",
-    icon: BarChart3,
-  },
-  {
-    title: "Settings",
-    href: "/admin/settings",
-    icon: Settings,
-  },
-]
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  LayoutDashboard,
+  Users,
+  ClipboardList,
+  FileText,
+  BarChart3,
+  Settings,
+}
 
 interface AdminSidebarProps {
   user: User | null
@@ -81,6 +59,11 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
   const router = useRouter()
   const { state } = useSidebar()
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
+
+  const navItems = useMemo(
+    () => getNavItemsForRole(user?.role ?? "USER"),
+    [user?.role]
+  )
 
   useEffect(() => {
     const saved = localStorage.getItem("admin_avatar")
@@ -139,24 +122,27 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
           <SidebarGroupLabel>Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {mainNavItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={
-                      item.href === "/admin"
-                        ? pathname === "/admin"
-                        : pathname.startsWith(item.href)
-                    }
-                    tooltip={item.title}
-                  >
-                    <Link href={item.href}>
-                      <item.icon className="size-4" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {navItems.map((item) => {
+                const Icon = iconMap[item.icon] || LayoutDashboard
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={
+                        item.href === "/admin"
+                          ? pathname === "/admin"
+                          : pathname.startsWith(item.href)
+                      }
+                      tooltip={item.title}
+                    >
+                      <Link href={item.href}>
+                        <Icon className="size-4" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -185,7 +171,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                       {user?.name || "User"}
                     </span>
                     <span className="truncate text-xs text-muted-foreground">
-                      {user?.email || "user@example.com"}
+                      {user?.role ? ROLE_LABELS[user.role] : "User"}
                     </span>
                   </div>
                   <ChevronDown className="ml-auto size-4" />

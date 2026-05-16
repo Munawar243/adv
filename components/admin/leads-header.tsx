@@ -23,13 +23,14 @@ import {
 } from "@/components/ui/select"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
-import type { User } from "@/lib/types"
+import type { User, UserRole } from "@/lib/types"
 
 interface LeadsHeaderProps {
   users: Pick<User, "id" | "name" | "email" | "role">[]
+  role?: UserRole
 }
 
-export function LeadsHeader({ users }: LeadsHeaderProps) {
+export function LeadsHeader({ users, role = "ADMIN" }: LeadsHeaderProps) {
   const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -82,23 +83,32 @@ export function LeadsHeader({ users }: LeadsHeaderProps) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
-        <h2 className="text-2xl font-bold tracking-tight">Leads</h2>
+        <h2 className="text-2xl font-bold tracking-tight">
+          {role === "SALES" ? "My Leads" : "Leads"}
+        </h2>
         <p className="text-muted-foreground">
-          Manage your leads pipeline with drag-and-drop
+          {role === "SALES"
+            ? "View and manage your assigned leads"
+            : "Manage your leads pipeline with drag-and-drop"}
         </p>
       </div>
 
       <div className="flex items-center gap-2">
-        <Button variant="outline" size="sm">
-          <Download className="mr-2 size-4" />
-          Export
-        </Button>
-        <Button variant="outline" size="sm">
-          <Upload className="mr-2 size-4" />
-          Import
-        </Button>
+        {(role === "ADMIN" || role === "MANAGER") && (
+          <>
+            <Button variant="outline" size="sm">
+              <Download className="mr-2 size-4" />
+              Export
+            </Button>
+            <Button variant="outline" size="sm">
+              <Upload className="mr-2 size-4" />
+              Import
+            </Button>
+          </>
+        )}
 
-        <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        {(role === "ADMIN" || role === "MANAGER") && (
+          <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
             <Button className="gradient-primary text-primary-foreground">
               <Plus className="mr-2 size-4" />
@@ -237,6 +247,7 @@ export function LeadsHeader({ users }: LeadsHeaderProps) {
             </form>
           </DialogContent>
         </Dialog>
+        )}
       </div>
     </div>
   )
