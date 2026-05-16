@@ -5,7 +5,15 @@ const globalForPrisma = globalThis as unknown as {
 }
 
 function createPrismaClient() {
-  return new PrismaClient()
+  const databaseUrl = process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL || process.env.DATABASE_URL
+  
+  if (!databaseUrl) {
+    throw new Error("Database URL not configured. Set POSTGRES_PRISMA_URL, POSTGRES_URL, or DATABASE_URL environment variable.")
+  }
+
+  return new PrismaClient({
+    datasourceUrl: databaseUrl
+  })
 }
 
 export const prisma = globalForPrisma.prisma ?? createPrismaClient()
