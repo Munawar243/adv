@@ -37,6 +37,7 @@ export async function GET(request: NextRequest) {
         id: true,
         name: true,
         email: true,
+        phone: true,
         role: true,
         createdAt: true,
         updatedAt: true,
@@ -100,7 +101,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { name, email, password, role } = validation.data
+    const { name, email, password, phone, role } = validation.data
 
     // Check if email already exists
     const existingUser = await prisma.user.findUnique({ where: { email } })
@@ -117,6 +118,7 @@ export async function POST(request: NextRequest) {
       data: {
         name,
         email,
+        phone: phone || null,
         password: hashedPassword,
         role: role || "USER",
       },
@@ -124,6 +126,7 @@ export async function POST(request: NextRequest) {
         id: true,
         name: true,
         email: true,
+        phone: true,
         role: true,
         createdAt: true,
         updatedAt: true,

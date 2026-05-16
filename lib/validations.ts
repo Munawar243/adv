@@ -9,6 +9,7 @@ export const loginSchema = z.object({
 export const signupSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
   password: z.string().min(6, "Password must be at least 6 characters"),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
@@ -68,6 +69,7 @@ export const updateAuditSchema = z.object({
 export const createUserSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
   password: z.string().min(6, "Password must be at least 6 characters"),
   role: z.enum(["ADMIN", "MANAGER", "SALES", "USER"]).default("USER"),
 })
@@ -75,6 +77,7 @@ export const createUserSchema = z.object({
 export const updateUserSchema = z.object({
   name: z.string().min(2).optional(),
   email: z.string().email().optional(),
+  phone: z.string().optional().nullable(),
   role: z.enum(["ADMIN", "MANAGER", "SALES", "USER"]).optional(),
 })
 

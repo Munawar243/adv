@@ -105,12 +105,12 @@ export async function POST(request: Request) {
 
     return response
   } catch (error) {
-    console.error("Signup error:", error)
+    console.error("[v0] Signup error:", error)
     return NextResponse.json<ApiResponse>(
       {
         success: false,
         message: "Internal server error",
-        error: "An unexpected error occurred",
+        error: error instanceof Error ? error.message : "An unexpected error occurred",
       },
       { status: 500 }
     )
