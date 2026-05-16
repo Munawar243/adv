@@ -20,25 +20,25 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email",
-    value: "hello@adwexy.com",
-    href: "mailto:hello@adwexy.com",
+    value: "support@adwexy.com",
+    href: "mailto:support@adwexy.com",
   },
   {
     icon: Phone,
     title: "Phone",
-    value: "+1 (234) 567-890",
-    href: "tel:+1234567890",
+    value: "0348-1685243",
+    href: "tel:+923481685243",
   },
   {
     icon: MapPin,
     title: "Address",
-    value: "123 Innovation Drive, Tech City, TC 10001",
+    value: "Johar Town C Block, Lahore, Pakistan",
     href: "#",
   },
   {
     icon: Clock,
     title: "Business Hours",
-    value: "Mon - Fri: 9AM - 6PM EST",
+    value: "Mon - Fri: 9AM - 6PM PKT",
     href: "#",
   },
 ]

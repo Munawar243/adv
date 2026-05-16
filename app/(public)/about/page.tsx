@@ -29,40 +29,22 @@ const values = [
 
 const team = [
   {
-    name: "Alexandra Chen",
-    role: "CEO & Founder",
-    avatar: "/team/alexandra.jpg",
-    bio: "20+ years in tech leadership, former VP at Google",
+    name: "Munawar Hussain",
+    role: "CEO",
+    avatar: "/team/munawar-hussain.jpg",
+    bio: "Visionary leader driving Adwexy's growth and strategic direction.",
   },
   {
-    name: "Marcus Williams",
-    role: "CTO",
-    avatar: "/team/marcus.jpg",
-    bio: "Former principal engineer at AWS",
+    name: "DR Raja Noshad Jamil",
+    role: "Founder",
+    avatar: "/team/raja-noshad.jpg",
+    bio: "Pioneering innovator with decades of experience in technology and business transformation.",
   },
   {
-    name: "Sarah Johnson",
-    role: "VP of Cybersecurity",
-    avatar: "/team/sarah.jpg",
-    bio: "Former NSA cybersecurity analyst",
-  },
-  {
-    name: "David Park",
-    role: "VP of Marketing",
-    avatar: "/team/david.jpg",
-    bio: "Led growth at 3 successful startups",
-  },
-  {
-    name: "Emily Rodriguez",
-    role: "Head of AI",
-    avatar: "/team/emily.jpg",
-    bio: "PhD in Machine Learning from MIT",
-  },
-  {
-    name: "James Thompson",
-    role: "VP of Engineering",
-    avatar: "/team/james.jpg",
-    bio: "Former engineering director at Microsoft",
+    name: "Muhammad Zulfqar",
+    role: "Co Founder",
+    avatar: "/team/muhammad-zulfqar.jpg",
+    bio: "Co-founded Adwexy with a passion for digital innovation and client success.",
   },
 ]
 
