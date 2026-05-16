@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -79,6 +80,30 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
   const { state } = useSidebar()
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
+
+  useEffect(() => {
+    const saved = localStorage.getItem("admin_avatar")
+    if (saved) setAvatarUrl(saved)
+
+    // Listen for storage changes so the sidebar updates when avatar is changed in settings
+    const handleStorage = () => {
+      const updated = localStorage.getItem("admin_avatar")
+      setAvatarUrl(updated)
+    }
+    window.addEventListener("storage", handleStorage)
+    // Also poll on focus to catch same-tab changes
+    const handleFocus = () => {
+      const updated = localStorage.getItem("admin_avatar")
+      setAvatarUrl(updated)
+    }
+    window.addEventListener("focus", handleFocus)
+
+    return () => {
+      window.removeEventListener("storage", handleStorage)
+      window.removeEventListener("focus", handleFocus)
+    }
+  }, [])
 
   const handleLogout = async () => {
     try {
@@ -147,7 +172,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                   className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 >
                   <Avatar className="size-8 rounded-lg">
-                    <AvatarImage src="/avatars/user.jpg" alt={user?.name || "User"} />
+                    <AvatarImage src={avatarUrl || ""} alt={user?.name || "User"} />
                     <AvatarFallback className="rounded-lg bg-primary/10 text-primary text-xs">
                       {user?.name
                         ?.split(" ")

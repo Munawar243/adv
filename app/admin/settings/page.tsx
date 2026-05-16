@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import {
   Settings,
@@ -15,6 +16,8 @@ import {
   Moon,
   Sun,
   Monitor,
+  Camera,
+  Trash2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -44,6 +47,46 @@ import { cn } from "@/lib/utils"
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
   const [isLoading, setIsLoading] = useState(false)
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const saved = localStorage.getItem("admin_avatar")
+    if (saved) setAvatarUrl(saved)
+  }, [])
+
+  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image file (JPG, PNG, GIF)")
+      return
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("File size must be less than 2MB")
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const dataUrl = event.target?.result as string
+      setAvatarUrl(dataUrl)
+      localStorage.setItem("admin_avatar", dataUrl)
+      toast.success("Profile photo updated")
+    }
+    reader.readAsDataURL(file)
+
+    // Reset input so the same file can be re-selected
+    e.target.value = ""
+  }
+
+  const handleRemoveAvatar = () => {
+    setAvatarUrl(null)
+    localStorage.removeItem("admin_avatar")
+    toast.success("Profile photo removed")
+  }
 
   const handleSave = async () => {
     setIsLoading(true)
@@ -100,13 +143,52 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex flex-col items-center gap-4 sm:flex-row">
-                  <div className="flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
-                    <User className="size-12 text-primary" />
+                  <div className="relative group">
+                    <div className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary/20 to-accent/20">
+                      {avatarUrl ? (
+                        <Image
+                          src={avatarUrl}
+                          alt="Profile photo"
+                          width={96}
+                          height={96}
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <User className="size-12 text-primary" />
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity group-hover:opacity-100"
+                    >
+                      <Camera className="size-6 text-white" />
+                    </button>
                   </div>
                   <div className="text-center sm:text-left">
-                    <Button variant="outline">Change Avatar</Button>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/gif,image/webp"
+                      onChange={handleAvatarChange}
+                      className="hidden"
+                    />
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => fileInputRef.current?.click()}
+                      >
+                        <Camera className="mr-2 size-4" />
+                        {avatarUrl ? "Change Photo" : "Upload Photo"}
+                      </Button>
+                      {avatarUrl && (
+                        <Button variant="outline" size="icon" onClick={handleRemoveAvatar}>
+                          <Trash2 className="size-4 text-destructive" />
+                        </Button>
+                      )}
+                    </div>
                     <p className="mt-2 text-sm text-muted-foreground">
-                      JPG, GIF or PNG. Max size of 2MB.
+                      JPG, PNG, GIF or WebP. Max size of 2MB.
                     </p>
                   </div>
                 </div>
