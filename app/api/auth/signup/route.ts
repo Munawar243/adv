@@ -22,6 +22,7 @@ export async function POST(request: Request) {
     }
 
     const { name, email, password } = validationResult.data
+    const phone = body.phone || null
 
     // Check if user exists
     const existingUser = await prisma.user.findUnique({
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
       data: {
         name,
         email: email.toLowerCase(),
+        phone,
         password: hashedPassword,
         role: "USER",
       },

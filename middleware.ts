@@ -63,7 +63,12 @@ export function middleware(request: NextRequest) {
   // Redirect authenticated users away from auth pages
   if (AUTH_PATHS.some((path) => pathname.startsWith(path))) {
     if (token) {
-      return NextResponse.redirect(new URL("/admin", request.url))
+      const payload = decodeJwtPayload(token)
+      // Staff roles go to admin; regular users go to landing page
+      const dest = payload && (payload.role === "ADMIN" || payload.role === "MANAGER" || payload.role === "SALES")
+        ? "/admin"
+        : "/"
+      return NextResponse.redirect(new URL(dest, request.url))
     }
     return NextResponse.next()
   }

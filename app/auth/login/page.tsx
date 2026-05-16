@@ -39,8 +39,12 @@ export default function LoginPage() {
 
       if (data.success) {
         toast.success("Welcome back!")
-        // Use window.location for full page reload to ensure cookie is picked up
-        window.location.href = "/admin"
+        // Redirect based on role: staff go to admin, regular users to landing page
+        const role = data.data?.user?.role
+        const destination = role === "ADMIN" || role === "MANAGER" || role === "SALES"
+          ? "/admin"
+          : "/"
+        window.location.href = destination
       } else {
         toast.error(data.error || "Invalid email or password")
       }

@@ -108,6 +108,7 @@ export default function UsersPage() {
     admins: users.filter((u) => u.role === "ADMIN").length,
     managers: users.filter((u) => u.role === "MANAGER").length,
     sales: users.filter((u) => u.role === "SALES").length,
+    regularUsers: users.filter((u) => u.role === "USER").length,
   }
 
   const handleAddUser = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -119,9 +120,10 @@ export default function UsersPage() {
       const res = await fetch("/api/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+          body: JSON.stringify({
           name: formData.get("name"),
           email: formData.get("email"),
+          phone: formData.get("phone") || null,
           password: formData.get("password"),
           role: formData.get("role"),
         }),
@@ -151,9 +153,10 @@ export default function UsersPage() {
       const res = await fetch(`/api/users/${selectedUser.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+          body: JSON.stringify({
           name: formData.get("name"),
           email: formData.get("email"),
+          phone: formData.get("phone") || null,
           role: formData.get("role"),
         }),
       })
@@ -224,6 +227,10 @@ export default function UsersPage() {
                 <Input id="email" name="email" type="email" placeholder="john@adwexy.com" required />
               </div>
               <div className="grid gap-2">
+                <Label htmlFor="phone">Phone</Label>
+                <Input id="phone" name="phone" type="tel" placeholder="+1 (555) 000-0000" />
+              </div>
+              <div className="grid gap-2">
                 <Label htmlFor="password">Password</Label>
                 <Input id="password" name="password" type="password" placeholder="********" required minLength={8} />
               </div>
@@ -265,6 +272,7 @@ export default function UsersPage() {
           { label: "Admins", value: stats.admins, icon: ShieldAlert, color: "text-red-500" },
           { label: "Managers", value: stats.managers, icon: ShieldCheck, color: "text-purple-500" },
           { label: "Sales", value: stats.sales, icon: Shield, color: "text-blue-500" },
+          { label: "Users", value: stats.regularUsers, icon: User, color: "text-muted-foreground" },
         ].map((stat, index) => (
           <motion.div
             key={stat.label}
@@ -347,6 +355,7 @@ export default function UsersPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>User</TableHead>
+                    <TableHead>Contact</TableHead>
                     <TableHead>Role</TableHead>
                     <TableHead>Joined</TableHead>
                     <TableHead className="w-[50px]" />
@@ -367,8 +376,21 @@ export default function UsersPage() {
                             </div>
                             <div>
                               <p className="font-medium">{user.name}</p>
-                              <p className="text-sm text-muted-foreground">{user.email}</p>
                             </div>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex flex-col gap-0.5">
+                            <span className="flex items-center gap-1.5 text-sm">
+                              <Mail className="size-3 text-muted-foreground" />
+                              {user.email}
+                            </span>
+                            {(user as UserType & { phone?: string | null }).phone && (
+                              <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                                <span className="size-3 text-center text-xs">&#9742;</span>
+                                {(user as UserType & { phone?: string | null }).phone}
+                              </span>
+                            )}
                           </div>
                         </TableCell>
                         <TableCell>
@@ -439,6 +461,10 @@ export default function UsersPage() {
               <div className="grid gap-2">
                 <Label htmlFor="edit-email">Email</Label>
                 <Input id="edit-email" name="email" type="email" defaultValue={selectedUser.email} required />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="edit-phone">Phone</Label>
+                <Input id="edit-phone" name="phone" type="tel" defaultValue={(selectedUser as UserType & { phone?: string | null }).phone || ""} />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="edit-role">Role</Label>
