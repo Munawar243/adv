@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { contactSchema } from "@/lib/validations"
+import { contactFormSchema } from "@/lib/validations"
 import type { ApiResponse, Lead } from "@/lib/types"
 
 // POST /api/contact - Submit a contact form (public)
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const validation = contactSchema.safeParse(body)
+    const validation = contactFormSchema.safeParse(body)
 
     if (!validation.success) {
       return NextResponse.json<ApiResponse<null>>(

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { verifyToken } from "@/lib/auth"
-import { createLeadNoteSchema } from "@/lib/validations"
+import { leadNoteSchema } from "@/lib/validations"
 import type { ApiResponse, LeadNote } from "@/lib/types"
 
 // POST /api/leads/[id]/notes - Add a note to a lead
@@ -29,7 +29,7 @@ export async function POST(
     }
 
     const body = await request.json()
-    const validation = createLeadNoteSchema.safeParse(body)
+    const validation = leadNoteSchema.safeParse(body)
 
     if (!validation.success) {
       return NextResponse.json<ApiResponse<null>>(
