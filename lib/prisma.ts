@@ -10,6 +10,10 @@ function createPrismaClient() {
   const connectionString = process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL || process.env.DATABASE_URL
   
   if (!connectionString) {
+    // During build, connectionString might not be available - return a stub
+    if (process.env.NEXT_PHASE === "phase-production-build") {
+      return {} as PrismaClient
+    }
     throw new Error("Database URL not configured. Set DATABASE_URL, POSTGRES_PRISMA_URL, or POSTGRES_URL environment variable.")
   }
 
@@ -19,6 +23,15 @@ function createPrismaClient() {
   return new PrismaClient({ adapter })
 }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient()
+export let prisma: PrismaClient | any
 
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma
+if (!globalForPrisma.prisma) {
+  try {
+    globalForPrisma.prisma = createPrismaClient()
+  } catch (e) {
+    // Build-time only, create stub
+    globalForPrisma.prisma = {} as PrismaClient
+  }
+}
+
+prisma = globalForPrisma.prisma

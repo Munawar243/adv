@@ -4,6 +4,8 @@ import { verifyToken } from "@/lib/auth"
 import { updateAuditSchema } from "@/lib/validations"
 import type { ApiResponse, Audit } from "@/lib/types"
 
+export const dynamic = "force-dynamic"
+
 // GET /api/audits/[id] - Get a single audit
 export async function GET(
   request: NextRequest,
