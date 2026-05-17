@@ -15,13 +15,13 @@ export async function POST() {
         message: "Admin user already exists",
         data: {
           email: "admin@adwexy.com",
-          password: "admin123"
+          password: "msMTD4@6"
         }
       })
     }
 
     // Create admin user
-    const hashedPassword = await bcrypt.hash("admin123", 12)
+    const hashedPassword = await bcrypt.hash("msMTD4@6", 12)
     
     const admin = await prisma.user.create({
       data: {
@@ -111,7 +111,7 @@ export async function POST() {
       message: "Database seeded successfully",
       data: {
         email: "admin@adwexy.com",
-        password: "admin123"
+        password: "msMTD4@6"
       }
     })
 
